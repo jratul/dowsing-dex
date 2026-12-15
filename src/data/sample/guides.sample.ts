@@ -24,8 +24,8 @@ export const SAMPLE_GUIDES: Guide[] = [
     category: '공략',
     title: '포켓몬 파이어레드 스토리 엔트리 공략',
     iconPokemonId: 6,
-    relatedPokemonIds: [6, 34, 135, 131, 143, 103],
-    summary: '3세대 파이리 스타팅 기준. 잠만보·나시를 포함한 6마리 엔트리와 돌 진화 타이밍 정리.',
+    relatedPokemonIds: [6, 34, 64, 135, 143, 131],
+    summary: '3세대 파이리 스타팅, 통신교환 없이 첫 챔피언까지. 버터플로 캐이시를 잡아 윤겔라·잠만보·라프라스를 일찍 합류시키는 엔트리와 진행 순서 정리.',
     bannerImageUrl: '/images/guides/firered-boxart.png',
   },
   {

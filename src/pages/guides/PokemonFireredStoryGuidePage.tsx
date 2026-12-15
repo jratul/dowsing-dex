@@ -16,21 +16,30 @@ import {
   FIRERED_STORY_CAUTIONS,
   FIRERED_STORY_CATCH_TABLE,
   FIRERED_STORY_CHAMPION_NOTES,
+  FIRERED_STORY_BUTTERFREE_STEPS,
   FIRERED_STORY_CHAMPION_ROWS,
   FIRERED_STORY_ELITE4,
+  FIRERED_STORY_ENTRY_NOTES,
   FIRERED_STORY_FINAL_PARTY_IDS,
   FIRERED_STORY_FINAL_ROLES,
   FIRERED_STORY_GOALS,
   FIRERED_STORY_GYMS,
+  FIRERED_STORY_HM_NOTES,
   FIRERED_STORY_HM_TABLE,
+  FIRERED_STORY_ITEM_NOTES,
+  FIRERED_STORY_ITEMS,
   FIRERED_STORY_MOVESETS,
   FIRERED_STORY_NAME_TO_ID,
   FIRERED_STORY_MOVE_NAMES,
+  FIRERED_STORY_ROUTE,
+  FIRERED_STORY_ROUTE_NOTES,
   FIRERED_STORY_STAGES,
   FIRERED_STORY_STONE_EVO_TABLE,
+  FIRERED_STORY_TRADE_EVO_POSTGAME,
   FIRERED_STORY_TRADE_EVO_TABLE,
   FIRERED_STORY_SUMMARY_TABLE,
   FIRERED_STORY_SUPPORT,
+  FIRERED_STORY_TEMP_NOTES,
   FIRERED_STORY_TEMP_POKEMON,
   FIRERED_STORY_TM_NOTES,
   FIRERED_STORY_TM_OPTIONAL,
@@ -80,13 +89,14 @@ export function PokemonFireredStoryGuidePage() {
         )}
       </div>
 
-      {/* 1. 기준 */}
+      {/* 기준 */}
       <Card className="mb-6 p-4">
         <SectionHeading>기준</SectionHeading>
         <ul className="list-disc space-y-1 pl-5 text-sm text-ink">
           <li>대상 게임: 포켓몬스터 파이어레드 (FireRed)</li>
           <li>세대 기준: 3세대 (파이어레드/리프그린)</li>
           <li>스타팅 포켓몬: 파이리</li>
+          <li>통신교환 없이 첫 사천왕·챔피언 클리어까지</li>
           <li>제외 기준: 포켓몬스터 레드버전(1세대), 파이어레드 섬 퀘스트(전국도감 이후), 버그·글리치 활용</li>
         </ul>
         <p className="mt-3 text-sm font-bold text-ink-faint">목적</p>
@@ -97,29 +107,64 @@ export function PokemonFireredStoryGuidePage() {
         </ul>
       </Card>
 
-      {/* 2. 최종 추천 엔트리 */}
+      {/* 최종 추천 엔트리 */}
       <Card className="mb-6 p-4">
         <SectionHeading>최종 추천 엔트리</SectionHeading>
         <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {finalParty.map((p) => p && <PokemonCard key={p.id} pokemon={p} to={`/pokemon/${p.id}`} />)}
         </div>
         <GuideTable
-          headers={['포켓몬', '주요 역할']}
-          rows={FIRERED_STORY_FINAL_ROLES.map((r) => [L(r.pokemon), r.role])}
+          headers={['포켓몬', '주요 역할', '합류 시점']}
+          rows={FIRERED_STORY_FINAL_ROLES.map((r) => [L(r.pokemon), r.role, L(r.joinTiming)])}
         />
+        <ul className="leading-loose mt-3 list-disc space-y-0.5 pl-5 text-sm text-ink-muted">
+          {FIRERED_STORY_ENTRY_NOTES.map((n, i) => (
+            <li key={i} className="min-h-7">{L(n)}</li>
+          ))}
+        </ul>
       </Card>
 
-      {/* 3. 초중반 보조 포켓몬 */}
+      {/* 스토리 진행 순서 */}
       <Card className="mb-6 p-4">
-        <SectionHeading>초중반 보조 포켓몬</SectionHeading>
+        <SectionHeading>스토리 진행 순서</SectionHeading>
+        <GuideTable
+          headers={['단계', '지역', '주요 작업']}
+          rows={FIRERED_STORY_ROUTE.map((r) => [r.step, r.area, <CellText key={r.step}>{L(r.tasks)}</CellText>])}
+        />
+        <ul className="leading-loose mt-3 list-disc space-y-0.5 pl-5 text-sm text-ink-muted">
+          {FIRERED_STORY_ROUTE_NOTES.map((n, i) => (
+            <li key={i} className="min-h-7">{L(n)}</li>
+          ))}
+        </ul>
+      </Card>
+
+      {/* 초중반 임시 포켓몬 */}
+      <Card className="mb-6 p-4">
+        <SectionHeading>초중반 임시 포켓몬</SectionHeading>
         <p className="mb-3 text-sm text-ink-muted">최종 엔트리 합류 전까지 임시로 운용하는 포켓몬이다.</p>
         <GuideTable
-          headers={['포켓몬', '역할', '교체 시점']}
-          rows={FIRERED_STORY_TEMP_POKEMON.map((r) => [L(r.pokemon), r.role, r.switchTiming])}
+          headers={['포켓몬', '용도', '종료 시점']}
+          rows={FIRERED_STORY_TEMP_POKEMON.map((r) => [L(r.pokemon), L(r.role), L(r.switchTiming)])}
         />
+        <ul className="leading-loose mt-3 list-disc space-y-0.5 pl-5 text-sm text-ink-muted">
+          {FIRERED_STORY_TEMP_NOTES.map((n, i) => (
+            <li key={i} className="min-h-7">{L(n)}</li>
+          ))}
+        </ul>
       </Card>
 
-      {/* 4. 포획 및 합류 시점 */}
+      {/* 버터플 기본 육성 경로 */}
+      <Card className="mb-6 p-4">
+        <SectionHeading>버터플 기본 육성 경로</SectionHeading>
+        <p className="mb-3 text-sm text-ink-muted">웅전 보조에서 캐이시 포획까지 버터플 한 마리로 이어 가는 기본 경로다.</p>
+        <ol className="leading-loose list-decimal space-y-0.5 pl-5 text-sm text-ink">
+          {FIRERED_STORY_BUTTERFREE_STEPS.map((n, i) => (
+            <li key={i} className="min-h-7">{L(n)}</li>
+          ))}
+        </ol>
+      </Card>
+
+      {/* 포획 및 합류 시점 */}
       <Card className="mb-6 p-4">
         <SectionHeading>포획 및 합류 시점</SectionHeading>
         <GuideTable
@@ -132,47 +177,7 @@ export function PokemonFireredStoryGuidePage() {
         />
       </Card>
 
-      {/* 5. 돌 진화 종합 */}
-      <Card className="mb-6 p-4">
-        <SectionHeading>돌 진화 포켓몬 종합 (관동 전체)</SectionHeading>
-        <p className="mb-3 text-sm text-ink-muted">달의돌·천둥의돌·리프의돌·물의돌·불꽃의돌로 진화하는 관동 포켓몬 전체 목록이다. 파이어레드 단독 입수 불가인 경우 리프그린 교환이 필요하다.</p>
-        <div className="overflow-x-auto">
-          <GuideTable
-            headers={['진화 전', '진화 후', '돌', '파이어레드 입수', '권장 타이밍', '이유']}
-            rows={FIRERED_STORY_STONE_EVO_TABLE.map((r) => [
-              L(r.before),
-              L(r.after),
-              r.stone,
-              <span key={r.pokemonId} className={cn(
-                'rounded-chip px-2 py-0.5 text-xxs font-bold whitespace-nowrap',
-                r.available.includes('교환') ? 'bg-surface-hover text-ink-faint' : 'bg-brand-red/10 text-brand-red',
-              )}>{r.available}</span>,
-              r.timing,
-              r.reason,
-            ])}
-          />
-        </div>
-      </Card>
-
-      {/* 6. 교환 진화 종합 */}
-      <Card className="mb-6 p-4">
-        <SectionHeading>교환 진화 포켓몬 종합 (관동 전체)</SectionHeading>
-        <p className="mb-3 text-sm text-ink-muted">파이어레드에서 교환으로 진화하는 관동 포켓몬 전체 목록이다. 야도킹·배루키→강철톤은 특수 아이템(왕의징표석·메탈코트) 지참이 필요하다.</p>
-        <div className="overflow-x-auto">
-          <GuideTable
-            headers={['진화 전', '진화 후', '포획 위치', '권장 타이밍', '비고']}
-            rows={FIRERED_STORY_TRADE_EVO_TABLE.map((r) => [
-              L(r.before),
-              L(r.after),
-              r.catchLocation,
-              r.timing,
-              r.note,
-            ])}
-          />
-        </div>
-      </Card>
-
-      {/* 7. 포켓몬별 기술 배치 */}
+      {/* 포켓몬별 기술 배치 */}
       <Card className="mb-6 p-4">
         <SectionHeading>포켓몬별 기술 배치</SectionHeading>
         <div className="flex flex-col gap-6">
@@ -216,29 +221,31 @@ export function PokemonFireredStoryGuidePage() {
         </div>
       </Card>
 
-      {/* 7. 비전머신 배분 */}
+      {/* 비전머신 배분 */}
       <Card className="mb-6 p-4">
         <SectionHeading>비전머신 배분 및 입수 위치</SectionHeading>
         <GuideTable
           headers={['HM', '기술', '추천 담당', '입수 위치', '필드 사용 조건', '비고']}
           rows={FIRERED_STORY_HM_TABLE.map((r) => [r.hm, <MoveLink key={`${r.hm}-mv`} name={r.move} stats />, L(r.pokemon), r.location, r.badge, r.note])}
         />
-        <p className="mt-3 text-sm text-ink-muted">
-          파이어레드는 HM이 7개다. 3세대에서는 기술 지우기 타운이 있어 HM을 나중에 지울 수 있지만, 스토리 중에는 전용 HM 담당 포켓몬을 지정해 두는 편이 편하다.
-        </p>
+        <ul className="leading-loose mt-3 list-disc space-y-0.5 pl-5 text-sm text-ink-muted">
+          {FIRERED_STORY_HM_NOTES.map((n, i) => (
+            <li key={i} className="min-h-7">{L(n)}</li>
+          ))}
+        </ul>
       </Card>
 
-      {/* 8. 기술머신 배분 */}
+      {/* 기술머신 배분 */}
       <Card className="mb-6 p-4">
         <SectionHeading>기술머신 배분 및 입수 위치</SectionHeading>
-        <p className="mb-2 text-sm font-bold text-ink-faint">최우선 기술머신</p>
+        <p className="mb-2 text-sm font-bold text-ink-faint">기본 배정 (기술머신·기술가르침)</p>
         <GuideTable
-          headers={['TM', '기술', '추천 대상', '입수 위치', '우선순위', '설명']}
+          headers={['TM', '기술', '우선 배정', '입수 위치', '우선순위', '설명']}
           rows={FIRERED_STORY_TM_PRIORITY.map((r) => [r.tm, <MoveLink key={`${r.tm}-mv`} name={r.move} stats />, L(r.target), r.location, r.priority, r.desc])}
         />
-        <p className="mt-4 mb-2 text-sm font-bold text-ink-faint">선택 기술머신</p>
+        <p className="mt-4 mb-2 text-sm font-bold text-ink-faint">선택·불필요 기술머신</p>
         <GuideTable
-          headers={['TM', '기술', '추천 대상', '입수 위치', '우선순위', '설명']}
+          headers={['TM', '기술', '우선 배정', '입수 위치', '우선순위', '설명']}
           rows={FIRERED_STORY_TM_OPTIONAL.map((r) => [r.tm, <MoveLink key={`${r.tm}-mv`} name={r.move} stats />, L(r.target), r.location, r.priority, r.desc])}
         />
         <p className="mt-4 mb-1 text-sm font-bold text-ink-faint">기술머신 사용 메모</p>
@@ -249,7 +256,7 @@ export function PokemonFireredStoryGuidePage() {
         </ul>
       </Card>
 
-      {/* 9. 진행 단계별 파티 구성 */}
+      {/* 진행 단계별 파티 구성 */}
       <Card className="mb-6 p-4">
         <SectionHeading>진행 단계별 파티 구성</SectionHeading>
         <div className="flex flex-col gap-4">
@@ -273,7 +280,7 @@ export function PokemonFireredStoryGuidePage() {
         </div>
       </Card>
 
-      {/* 10. 체육관 대응 */}
+      {/* 체육관 대응 */}
       <Card className="mb-6 p-4">
         <SectionHeading>체육관 대응</SectionHeading>
         <div className="flex flex-col gap-4">
@@ -296,7 +303,7 @@ export function PokemonFireredStoryGuidePage() {
         </div>
       </Card>
 
-      {/* 11. 사천왕 대응 */}
+      {/* 사천왕 대응 */}
       <Card className="mb-6 p-4">
         <SectionHeading>사천왕 대응</SectionHeading>
         <div className="flex flex-col gap-4">
@@ -319,7 +326,7 @@ export function PokemonFireredStoryGuidePage() {
         </div>
       </Card>
 
-      {/* 12. 챔피언전 대응 */}
+      {/* 챔피언전 대응 */}
       <Card className="mb-6 p-4">
         <SectionHeading>챔피언전 대응</SectionHeading>
         <p className="mb-2 text-sm text-ink-faint">파이리를 스타팅으로 선택하면 라이벌의 최종 스타팅은 거북왕이다.</p>
@@ -334,7 +341,21 @@ export function PokemonFireredStoryGuidePage() {
         </ul>
       </Card>
 
-      {/* 13. 최종 요약 */}
+      {/* 필수 및 선택 아이템 */}
+      <Card className="mb-6 p-4">
+        <SectionHeading>필수 및 선택 아이템</SectionHeading>
+        <GuideTable
+          headers={['아이템', '위치 / 조건', '구분']}
+          rows={FIRERED_STORY_ITEMS.map((r) => [r.item, L(r.location), r.kind])}
+        />
+        <ul className="leading-loose mt-3 list-disc space-y-0.5 pl-5 text-sm text-ink-muted">
+          {FIRERED_STORY_ITEM_NOTES.map((n, i) => (
+            <li key={i} className="min-h-7">{L(n)}</li>
+          ))}
+        </ul>
+      </Card>
+
+      {/* 최종 요약 */}
       <Card className="mb-6 p-4">
         <SectionHeading>최종 요약</SectionHeading>
         <p className="mb-2 text-sm font-bold text-ink-faint">최종 엔트리</p>
@@ -348,10 +369,10 @@ export function PokemonFireredStoryGuidePage() {
         />
       </Card>
 
-      {/* 14. 보조 포켓몬 운용 */}
+      {/* 보조·대체 포켓몬 */}
       <Card className="mb-6 p-4">
-        <SectionHeading>보조 포켓몬 운용</SectionHeading>
-        <p className="mb-3 text-sm text-ink-muted">필요 시 다음 보조 포켓몬을 별도로 운용한다.</p>
+        <SectionHeading>보조·대체 포켓몬</SectionHeading>
+        <p className="mb-3 text-sm text-ink-muted">기본 경로 밖에서 필요할 때 쓰는 보조·대체 포켓몬이다. 모두 선택 사항이다.</p>
         <GuideTable
           headers={['포켓몬', '용도']}
           rows={FIRERED_STORY_SUPPORT.map((r) => [
@@ -361,14 +382,72 @@ export function PokemonFireredStoryGuidePage() {
         />
       </Card>
 
-      {/* 15. 주의사항 */}
-      <Card className="p-4">
+      {/* 주의사항 */}
+      <Card className="mb-6 p-4">
         <SectionHeading>주의사항</SectionHeading>
         <ul className="leading-loose list-disc space-y-1 pl-5 text-sm text-ink">
           {FIRERED_STORY_CAUTIONS.map((c, i) => (
             <li key={i} className="min-h-7">{L(c)}</li>
           ))}
         </ul>
+      </Card>
+
+      {/* 부록: 돌 진화 */}
+      <Card className="mb-6 p-4">
+        <SectionHeading>부록: 돌 진화 포켓몬 종합 (관동 전체)</SectionHeading>
+        <p className="mb-3 text-sm text-ink-muted">달의돌·천둥의돌·리프의돌·물의돌·불꽃의돌로 진화하는 관동 포켓몬 전체 목록이다. 파이어레드 단독 입수 불가인 경우 리프그린 교환이 필요하다. 진화 전후 레벨업 기술은 파이어레드·리프그린 학습표 기준이다.</p>
+        <div className="overflow-x-auto">
+          <GuideTable
+            headers={['진화 전', '진화 후', '돌', '파이어레드 입수', '권장 타이밍', '이유']}
+            rows={FIRERED_STORY_STONE_EVO_TABLE.map((r) => [
+              L(r.before),
+              L(r.after),
+              r.stone,
+              <span key={r.pokemonId} className={cn(
+                'rounded-chip px-2 py-0.5 text-xxs font-bold whitespace-nowrap',
+                r.available.includes('교환') ? 'bg-surface-hover text-ink-faint' : 'bg-brand-red/10 text-brand-red',
+              )}>{r.available}</span>,
+              r.timing,
+              r.reason,
+            ])}
+          />
+        </div>
+      </Card>
+
+      {/* 부록: 교환 진화 (첫 챔피언 전) */}
+      <Card className="mb-6 p-4">
+        <SectionHeading>부록: 교환 진화 (첫 챔피언 전)</SectionHeading>
+        <p className="mb-3 text-sm text-ink-muted">첫 챔피언 전에 교환으로 진화할 수 있는 포켓몬이다. 이 공략은 통신교환 없이 진행하므로 모두 선택 사항이다.</p>
+        <div className="overflow-x-auto">
+          <GuideTable
+            headers={['진화 전', '진화 후', '포획 위치', '권장 타이밍', '비고']}
+            rows={FIRERED_STORY_TRADE_EVO_TABLE.map((r) => [
+              L(r.before),
+              L(r.after),
+              r.catchLocation,
+              r.timing,
+              r.note,
+            ])}
+          />
+        </div>
+      </Card>
+
+      {/* 부록: 교환 진화 (전국도감 이후) */}
+      <Card className="p-4">
+        <SectionHeading>부록: 교환 진화 (전국도감 이후)</SectionHeading>
+        <p className="mb-3 text-sm text-ink-muted">진화 후 모습이 2세대 포켓몬이라 전국도감을 얻기 전에는 진화하지 않는다.</p>
+        <div className="overflow-x-auto">
+          <GuideTable
+            headers={['진화 전', '진화 후', '포획 위치', '조건', '비고']}
+            rows={FIRERED_STORY_TRADE_EVO_POSTGAME.map((r) => [
+              L(r.before),
+              L(r.after),
+              r.catchLocation,
+              r.timing,
+              r.note,
+            ])}
+          />
+        </div>
       </Card>
     </GuidePageLayout>
   )
