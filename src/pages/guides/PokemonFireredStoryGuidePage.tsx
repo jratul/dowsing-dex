@@ -141,7 +141,8 @@ export function PokemonFireredStoryGuidePage() {
         <SectionHeading>스토리 진행 순서</SectionHeading>
         <GuideTable
           headers={['단계', '지역', '주요 작업']}
-          rows={FIRERED_STORY_ROUTE.map((r) => [r.step, r.area, <CellText key={r.step}>{L(r.tasks)}</CellText>])}
+          wideColumn={2}
+          rows={FIRERED_STORY_ROUTE.map((r) => [r.step, r.area, L(r.tasks)])}
         />
         <ul className="leading-loose mt-3 list-disc space-y-0.5 pl-5 text-sm text-ink-muted">
           {FIRERED_STORY_ROUTE_NOTES.map((n, i) => (
@@ -249,7 +250,8 @@ export function PokemonFireredStoryGuidePage() {
         <p className="mt-4 mb-2 text-sm font-bold text-ink-faint">진행 단계별 비전머신 운용</p>
         <GuideTable
           headers={['진행 구간', '운용']}
-          rows={FIRERED_STORY_HM_TIMELINE.map((r) => [r.area, <CellText key={r.area}>{L(r.action)}</CellText>])}
+          wideColumn={1}
+          rows={FIRERED_STORY_HM_TIMELINE.map((r) => [r.area, L(r.action)])}
         />
 
         <p className="mt-4 mb-2 text-sm font-bold text-ink-faint">풀베기·플래시를 포함한 기술 구성</p>
@@ -265,11 +267,12 @@ export function PokemonFireredStoryGuidePage() {
         <p className="mt-4 mb-2 text-sm font-bold text-ink-faint">연분홍시티에서 지울 기술</p>
         <GuideTable
           headers={['포켓몬', '삭제할 기술', '대체 기술', '입수 방법']}
+          wideColumn={3}
           rows={FIRERED_STORY_HM_REMOVE.map((r) => [
             L(r.pokemon),
             <MoveLink key={r.removeMove} name={r.removeMove} />,
             <MoveLink key={r.newMove} name={r.newMove} />,
-            <CellText key={`${r.newMove}-src`}>{r.source}</CellText>,
+            r.source,
           ])}
         />
         <ul className="leading-loose mt-3 list-disc space-y-0.5 pl-5 text-sm text-ink-muted">
