@@ -11,6 +11,7 @@ import {
   SEVII_BOSS_ROCKET_ADMINS,
   SEVII_CATCH_TABLE,
   SEVII_ITEM_TABLE,
+  SEVII_HM_NOTES,
   SEVII_LORELEI_NOTE,
   SEVII_NAME_TO_ID,
   SEVII_MOVE_NAMES,
@@ -30,7 +31,7 @@ function SectionHeading({ children }: { children: string }) {
   return <h2 className="mb-3 text-lg font-black text-ink">{children}</h2>
 }
 
-const ICON_POKEMON_IDS = [219, 201, 124, 147, 218, 220]
+const ICON_POKEMON_IDS = [146, 219, 220, 214, 246, 201]
 
 export function PokemonFireredSeviiIslandsGuidePage() {
   const style = CATEGORY_STYLE['공략']
@@ -86,6 +87,16 @@ export function PokemonFireredSeviiIslandsGuidePage() {
         </ul>
       </Card>
 
+      {/* 필요한 비전머신 */}
+      <Card className="mb-6 p-4">
+        <SectionHeading>필요한 비전머신</SectionHeading>
+        <ul className="leading-loose list-disc space-y-1 pl-5 text-sm text-ink">
+          {SEVII_HM_NOTES.map((n, i) => (
+            <li key={i} className="min-h-7">{L(n)}</li>
+          ))}
+        </ul>
+      </Card>
+
       {/* 강연 격파 직후 — 1~3의 섬 */}
       <Card className="mb-6 p-4">
         <SectionHeading>강연 격파 직후 — 1~3의 섬 (챔피언 전)</SectionHeading>
@@ -114,6 +125,7 @@ export function PokemonFireredSeviiIslandsGuidePage() {
             <p className="mb-2 text-sm font-bold text-ink-faint">{boss.title}</p>
             <GuideTable
               headers={['상대 포켓몬', '추천 대응']}
+              wideColumn={[0, 1]}
               rows={boss.rows.map((r) => [L(r.opponent), L(r.answer)])}
             />
             <ul className="leading-loose mt-2 list-disc space-y-0.5 pl-5 text-sm text-ink-muted">
@@ -128,7 +140,7 @@ export function PokemonFireredSeviiIslandsGuidePage() {
       {/* 레인보우패스 단계 */}
       <Card className="mb-6 p-4">
         <SectionHeading>레인보우패스 단계 — 사파이어</SectionHeading>
-        <p className="mb-3 text-sm text-ink-muted">레인보우패스로 4~7의 섬에 갈 수 있다. 사파이어를 되찾아 셀리오에게 건네면 퀘스트가 끝난다.</p>
+        <p className="mb-3 text-sm text-ink-muted">레인보우패스로 4~7의 섬에 갈 수 있다. 4의 섬 → 6의 섬 → 5의 섬 순서로 돈다. 사파이어를 되찾아 셀리오에게 건네면 퀘스트가 끝난다.</p>
         <GuideTable
           headers={['단계', '섬', '해야 할 일', '비고']}
           wideColumn={[2, 3]}
@@ -136,7 +148,7 @@ export function PokemonFireredSeviiIslandsGuidePage() {
         />
       </Card>
 
-      {/* 5. 칸나(로렐) 이벤트 */}
+      {/* 칸나 이벤트 */}
       <Card className="mb-6 p-4">
         <SectionHeading>칸나 이벤트 (4의 섬 얼어붙은 폭포의 동굴)</SectionHeading>
         <ul className="leading-loose list-disc space-y-1 pl-5 text-sm text-ink">
@@ -144,13 +156,6 @@ export function PokemonFireredSeviiIslandsGuidePage() {
             <li key={i} className="min-h-7">{L(n)}</li>
           ))}
         </ul>
-        <div className="mt-3 rounded-card border border-border-strong p-3 text-sm text-ink-muted">
-          <p className="font-bold text-ink-faint">HM07 폭포오르기 입수 후 가능한 일</p>
-          <ul className="mt-1 list-disc space-y-0.5 pl-5">
-            <li>얼어붙은 폭포의 동굴 위층 탐험 및 포켓몬 포획</li>
-            <li>일부 루트에서 폭포 위 구역 접근 가능</li>
-          </ul>
-        </div>
       </Card>
 
       {/* 6. 로켓단 창고 공략 */}
@@ -169,6 +174,7 @@ export function PokemonFireredSeviiIslandsGuidePage() {
           <div key={boss.title}>
             <GuideTable
               headers={['상대 포켓몬', '추천 대응']}
+              wideColumn={[0, 1]}
               rows={boss.rows.map((r) => [L(r.opponent), L(r.answer)])}
             />
             <ul className="leading-loose mt-2 list-disc space-y-0.5 pl-5 text-sm text-ink-muted">
@@ -246,6 +252,7 @@ export function PokemonFireredSeviiIslandsGuidePage() {
         <SectionHeading>섬별 주요 아이템</SectionHeading>
         <GuideTable
           headers={['섬', '장소', '아이템', '비고']}
+          wideColumn={3}
           rows={SEVII_ITEM_TABLE.map((r) => [r.island, r.location, r.item, r.note])}
         />
       </Card>
