@@ -31,10 +31,10 @@ export const SAMPLE_GUIDES: Guide[] = [
   {
     slug: 'pokemon-firered-sevii-islands',
     category: '공략',
-    title: '파이어레드 클리어 후 일곱섬 스토리 공략',
+    title: '파이어레드 일곱섬 스토리 공략',
     iconPokemonId: 219,
     relatedPokemonIds: [219, 201, 124, 147, 218, 220],
-    summary: '챔피언 클리어 후 트라이패스·레인보우패스 단계별 퀘스트, 팀 로켓 소탕, 전국도감 해제 절차 정리.',
+    summary: '강연 격파 직후 1~3의 섬 이벤트부터 챔피언 이후 루비·사파이어 의뢰, 로켓단 창고까지 진행 순서 정리.',
     bannerImageUrl: '/images/guides/firered-boxart.png',
   },
   {

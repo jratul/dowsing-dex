@@ -17,6 +17,7 @@ import {
   SEVII_NATIONAL_DEX_NOTE,
   SEVII_ROCKET_WAREHOUSE,
   SEVII_STORY_RAINBOW_STEPS,
+  SEVII_STORY_RUBY_STEPS,
   SEVII_STORY_TRIPASS_STEPS,
   SEVII_UNOWN_NOTE,
 } from '../../data/sample/pokemonFireredSeviiIslands.data'
@@ -43,7 +44,7 @@ export function PokemonFireredSeviiIslandsGuidePage() {
         <span className={`rounded-chip bg-white px-2 py-0.5 text-xs font-bold ${style.pillClass}`}>공략</span>
       </div>
 
-      <h1 className="mb-4 text-2xl font-black text-ink">파이어레드 클리어 후 일곱섬 스토리 공략</h1>
+      <h1 className="mb-4 text-2xl font-black text-ink">파이어레드 일곱섬 스토리 공략</h1>
 
       <div className={`mb-6 grid grid-cols-3 gap-2 rounded-card px-4 py-4 sm:grid-cols-6 ${style.bannerClass}`}>
         {ICON_POKEMON_IDS.map((id) => {
@@ -64,43 +65,53 @@ export function PokemonFireredSeviiIslandsGuidePage() {
         })}
       </div>
 
-      {/* 1. 개요 */}
+      {/* 개요 */}
       <Card className="mb-6 p-4">
         <SectionHeading>개요</SectionHeading>
         <ul className="list-disc space-y-1 pl-5 text-sm text-ink">
           <li>대상 게임: 포켓몬스터 파이어레드 (3세대)</li>
-          <li>진행 조건: 포켓몬리그(사천왕 + 챔피언) 클리어 후</li>
+          <li>
+            일곱섬 이야기는 <strong>챔피언 전</strong>에 시작한다. 홍련섬 체육관에서 강연을 이기고 나오면 이수재가 1의 섬으로
+            데려간다(1~3의 섬).
+          </li>
+          <li>4~7의 섬은 챔피언을 이기고 전국도감을 받은 뒤, 셀리오의 루비 의뢰를 마쳐야 갈 수 있다.</li>
           <li>1~3의 섬은 트라이패스, 4~7의 섬은 레인보우패스가 필요하다.</li>
         </ul>
         <p className="mt-3 text-sm font-bold text-ink-faint">일곱섬 방문 목적</p>
         <ul className="list-disc space-y-1 pl-5 text-sm text-ink">
-          <li>셀리오의 의뢰(루비석·사파이어석)를 완수해 <strong>전국도감</strong>을 해제한다.</li>
+          <li>셀리오의 의뢰(루비·사파이어)를 완수해 호연 지방과의 통신을 연다.</li>
           <li>팀 로켓의 잔당 세력을 완전히 제거한다.</li>
           <li>HM07 폭포오르기 획득 및 4~7의 섬 전용 포켓몬을 포획한다.</li>
-          <li>탄보비 유적을 해방해 미지(알파벳 포켓몬)를 포획한다.</li>
+          <li>아스카나 유적을 열어 안농을 포획한다.</li>
         </ul>
       </Card>
 
-      {/* 2. 트라이패스 단계 */}
+      {/* 강연 격파 직후 — 1~3의 섬 */}
       <Card className="mb-6 p-4">
-        <SectionHeading>트라이패스 단계 — 1~3의 섬</SectionHeading>
+        <SectionHeading>강연 격파 직후 — 1~3의 섬 (챔피언 전)</SectionHeading>
         <p className="mb-3 text-sm text-ink-muted">
-          포켓몬리그 클리어 직후 빨강도시에서 배를 타고 1의 섬으로 이동. 셀리오에게서 트라이패스를 받아 1~3의 섬을 자유롭게 오갈 수 있다.
+          상록체육관으로 가기 전에 끼어드는 이벤트다. 이수재를 따라가면 셀리오에게 트라이패스를 받고, 2·3의 섬을 돌아 다시
+          홍련섬으로 돌아온다.
         </p>
         <GuideTable
           headers={['단계', '섬', '해야 할 일', '비고']}
+          wideColumn={[2, 3]}
           rows={SEVII_STORY_TRIPASS_STEPS.map((r) => [r.step, r.island, L(r.action), r.note])}
         />
       </Card>
 
-      {/* 3. 화산 팀 로켓 간부전 */}
+      {/* 챔피언 이후 — 루비 */}
       <Card className="mb-6 p-4">
-        <SectionHeading>화산 팀 로켓 간부전 (1의 섬)</SectionHeading>
-        <p className="mb-3 text-sm text-ink-muted">
-          화산 입구에서 팀 로켓 간부 2명이 방해한다. 불꽃 계열 포켓몬이 많으므로 라프라스와 물 타입을 앞세운다.
-        </p>
-        {SEVII_BOSS_ROCKET_ADMINS.filter((b) => b.title.includes('화산')).map((boss) => (
-          <div key={boss.title} className="mb-4">
+        <SectionHeading>챔피언 이후 — 루비와 레인보우패스</SectionHeading>
+        <p className="mb-3 text-sm text-ink-muted">사천왕·챔피언을 이긴 뒤 이어지는 셀리오의 의뢰다.</p>
+        <GuideTable
+          headers={['단계', '섬', '해야 할 일', '비고']}
+          wideColumn={[2, 3]}
+          rows={SEVII_STORY_RUBY_STEPS.map((r) => [r.step, r.island, L(r.action), r.note])}
+        />
+        {SEVII_BOSS_ROCKET_ADMINS.filter((b) => b.title.includes('횃불산')).map((boss) => (
+          <div key={boss.title} className="mt-4">
+            <p className="mb-2 text-sm font-bold text-ink-faint">{boss.title}</p>
             <GuideTable
               headers={['상대 포켓몬', '추천 대응']}
               rows={boss.rows.map((r) => [L(r.opponent), L(r.answer)])}
@@ -114,21 +125,20 @@ export function PokemonFireredSeviiIslandsGuidePage() {
         ))}
       </Card>
 
-      {/* 4. 레인보우패스 단계 */}
+      {/* 레인보우패스 단계 */}
       <Card className="mb-6 p-4">
-        <SectionHeading>레인보우패스 단계 — 4~7의 섬</SectionHeading>
-        <p className="mb-3 text-sm text-ink-muted">
-          루비석을 셀리오에게 전달하면 레인보우패스를 받는다. 이후 4~7의 섬을 방문할 수 있다.
-        </p>
+        <SectionHeading>레인보우패스 단계 — 사파이어</SectionHeading>
+        <p className="mb-3 text-sm text-ink-muted">레인보우패스로 4~7의 섬에 갈 수 있다. 사파이어를 되찾아 셀리오에게 건네면 퀘스트가 끝난다.</p>
         <GuideTable
           headers={['단계', '섬', '해야 할 일', '비고']}
+          wideColumn={[2, 3]}
           rows={SEVII_STORY_RAINBOW_STEPS.map((r) => [r.step, r.island, L(r.action), r.note])}
         />
       </Card>
 
       {/* 5. 칸나(로렐) 이벤트 */}
       <Card className="mb-6 p-4">
-        <SectionHeading>사천왕 칸나 이벤트 (4의 섬 얼음 동굴)</SectionHeading>
+        <SectionHeading>칸나 이벤트 (4의 섬 얼어붙은 폭포의 동굴)</SectionHeading>
         <ul className="leading-loose list-disc space-y-1 pl-5 text-sm text-ink">
           {SEVII_LORELEI_NOTE.map((n, i) => (
             <li key={i} className="min-h-7">{L(n)}</li>
@@ -137,7 +147,7 @@ export function PokemonFireredSeviiIslandsGuidePage() {
         <div className="mt-3 rounded-card border border-border-strong p-3 text-sm text-ink-muted">
           <p className="font-bold text-ink-faint">HM07 폭포오르기 입수 후 가능한 일</p>
           <ul className="mt-1 list-disc space-y-0.5 pl-5">
-            <li>얼음 동굴 위층 탐험 및 포켓몬 포획</li>
+            <li>얼어붙은 폭포의 동굴 위층 탐험 및 포켓몬 포획</li>
             <li>일부 루트에서 폭포 위 구역 접근 가능</li>
           </ul>
         </div>
@@ -147,13 +157,14 @@ export function PokemonFireredSeviiIslandsGuidePage() {
       <Card className="mb-6 p-4">
         <SectionHeading>로켓단 창고 공략 (5의 섬)</SectionHeading>
         <p className="mb-3 text-sm text-ink-muted">
-          사파이어석을 되찾기 위해 5의 섬 로켓단 창고를 돌파해야 한다. 비밀번호 2개를 먼저 확보해야 진입이 가능하다.
+          사파이어를 되찾으려면 5의 섬 로켓단 창고를 돌파해야 한다. 비밀번호는 횃불산과 6의 섬에서 하나씩 얻는다.
         </p>
         <GuideTable
           headers={['절차', '내용']}
+          wideColumn={1}
           rows={SEVII_ROCKET_WAREHOUSE.map((r) => [r.task, r.detail])}
         />
-        <p className="mt-4 mb-2 text-sm font-bold text-ink-faint">창고 간부전</p>
+        <p className="mt-4 mb-2 text-sm font-bold text-ink-faint">창고 상대 파티</p>
         {SEVII_BOSS_ROCKET_ADMINS.filter((b) => b.title.includes('창고')).map((boss) => (
           <div key={boss.title}>
             <GuideTable
@@ -169,9 +180,9 @@ export function PokemonFireredSeviiIslandsGuidePage() {
         ))}
       </Card>
 
-      {/* 7. 전국도감 해제 */}
+      {/* 네트워크 완성 */}
       <Card className="mb-6 p-4">
-        <SectionHeading>전국도감 해제</SectionHeading>
+        <SectionHeading>네트워크 완성</SectionHeading>
         <ul className="leading-loose list-disc space-y-1 pl-5 text-sm text-ink">
           {SEVII_NATIONAL_DEX_NOTE.map((n, i) => (
             <li key={i} className="min-h-7">{L(n)}</li>
@@ -179,9 +190,9 @@ export function PokemonFireredSeviiIslandsGuidePage() {
         </ul>
       </Card>
 
-      {/* 8. 탄보비 유적 */}
+      {/* 아스카나 유적 */}
       <Card className="mb-6 p-4">
-        <SectionHeading>탄보비 유적 — 미지 포획 (7의 섬)</SectionHeading>
+        <SectionHeading>아스카나 유적 — 안농 포획 (7의 섬)</SectionHeading>
         <ul className="leading-loose list-disc space-y-1 pl-5 text-sm text-ink">
           {SEVII_UNOWN_NOTE.map((n, i) => (
             <li key={i} className="min-h-7">{L(n)}</li>
